@@ -6,9 +6,20 @@
   },
   "packageRules": [
     {
+      "description": "Automerge patch and minor updates after checks, unless a later operational hold applies",
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
       "description": "ansible-core 2.21 crashes on Python 3.15, remove once ansible-core 2.22 is GA",
       "matchDepNames": ["python"],
       "allowedVersions": "<3.15"
+    },
+    {
+      "description": "Major and replacement updates require review",
+      "matchUpdateTypes": ["major", "replacement"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
     }
   ],
   "customManagers": [
@@ -21,5 +32,9 @@
       ],
       "extractVersionTemplate": "^v?(?<version>.*)$"
     }
-  ]
+  ],
+  "automerge": false,
+  "automergeType": "pr",
+  "ignoreTests": false,
+  "platformAutomerge": false
 }
